@@ -1,0 +1,76 @@
+name: Modal Cloud GPU Evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model folder under submissions/ to evaluate"
+        required: true
+        default: "all"
+        type: choice
+        options:
+          - all
+          - fable
+          - opus-5.5
+          - neon
+          - astra
+          - astra-header-fix
+          - reference
+      suite:
+        description: "Benchmark suite to run"
+        required: true
+        default: "cuda"
+        type: choice
+        options:
+          - cuda
+          - rl
+          - both
+      gpu:
+        description: "Modal NVIDIA GPU target"
+        required: true
+        default: "A100"
+        type: choice
+        options:
+          - A100
+          - L4
+          - H100
+
+jobs:
+  modal-eval:
+    name: Run Modal GPU Benchmark (${{ inputs.model }} / ${{ inputs.suite }} / ${{ inputs.gpu }})
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install Modal client
+        run: pip install modal
+
+      - name: Run remote Modal evaluation
+        env:
+          MODAL_TOKEN_ID: ${{ secrets.MODAL_TOKEN_ID }}
+          MODAL_TOKEN_SECRET: ${{ secrets.MODAL_TOKEN_SECRET }}
+        run: |
+          if [ -z "$MODAL_TOKEN_ID" ] || [ -z "$MODAL_TOKEN_SECRET" ]; then
+            echo "Set MODAL_TOKEN_ID and MODAL_TOKEN_SECRET in repository Actions secrets to run remote GPU evals."
+            exit 1
+          fi
+          python -m modal run runners/modal_runner.py \
+            --model "${{ inputs.model }}" \
+            --suite "${{ inputs.suite }}" \
+            --gpu "${{ inputs.gpu }}"
+
+      - name: Upload evaluation results artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: modal-results-${{ inputs.model }}-${{ inputs.suite }}-${{ inputs.gpu }}
+          path: |
+            results/*_cuda.json
+            results/*_rl.json
+            results/leaderboard.md
+            results/leaderboard.json

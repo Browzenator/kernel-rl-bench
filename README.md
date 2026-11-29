@@ -1,5 +1,7 @@
 # KernelRL-Bench
 
+[![KernelRL-Bench CI](https://github.com/Browzenator/kernel-rl-bench/actions/workflows/ci.yml/badge.svg)](https://github.com/Browzenator/kernel-rl-bench/actions/workflows/ci.yml)
+
 A reproducible, self-contained benchmark harness for comparing frontier LLMs on two unforgiving systems/ML domains:
 
 1. **CUDA Kernel Authoring (6 tasks, Level 1–3):** Custom `__global__` CUDA C++ kernels compiled via `torch.utils.cpp_extension.load_inline`, checked by an AST anti-cheat pass (banning PyTorch op fallbacks), verified for exact FP32 correctness (`allow_tf32=False`) across 5 randomized multi-distribution test cases, and timed with CUDA events + L2 cache flush against PyTorch Eager and `torch.compile`.
@@ -110,6 +112,13 @@ python bench.py eval-cuda --model all
 python bench.py eval-rl --model all
 python bench.py leaderboard
 ```
+
+### 4. Continuous Integration & Preflight Checks (GitHub Actions)
+- **Automatic CI (`.github/workflows/ci.yml`):** Runs on every push and pull request on standard CPU runners:
+  1. Executes harness unit tests (`tests/test_harness.py`) and bytecode-compiles core modules.
+  2. Runs static AST anti-cheat validation, saved JSON/leaderboard integrity checks, and **CUDA header preflight checks** (`benchmark/preflight.py` — catches classic `nvcc` header traps such as using `CUDART_INF_F` without `#include <math_constants.h>` before spending GPU time; archived strict 1-shot runs log warnings while new submissions fail fast).
+  3. Runs the **RL Tier-1 exact math + Tier-2 smoke regression suite** on CPU across all 4 saved models (`fable`, `opus-5.5`, `neon`, `astra`).
+- **On-Demand Modal GPU Workflow (`.github/workflows/modal-gpu-eval.yml`):** Manually trigger full `A100` / `L4` / `H100` cloud GPU re-evaluations directly from the GitHub Actions tab by setting `MODAL_TOKEN_ID` and `MODAL_TOKEN_SECRET` in repository secrets.
 
 ---
 

@@ -13,6 +13,7 @@ if str(ROOT) not in sys.path:
 from benchmark.cuda_evaluator import static_anticheat_check
 from benchmark.cuda_tasks import CUDA_TASKS
 from benchmark.leaderboard import build_leaderboard
+from benchmark.preflight import cuda_header_preflight_check
 from benchmark.rl_tasks import RL_TASKS
 from benchmark.utils import extract_python_code, save_json
 
@@ -92,10 +93,20 @@ def test_leaderboard_rendering() -> None:
         assert "1.42x" in md
 
 
+def test_cuda_header_preflight() -> None:
+    missing_hdr = "#include <cuda_runtime.h>\n__global__ void k() { float m = -CUDART_INF_F; }\n"
+    warns = cuda_header_preflight_check(missing_hdr)
+    assert len(warns) == 1 and "math_constants.h" in warns[0], f"Expected header warning, got: {warns}"
+
+    fixed_hdr = "#include <cuda_runtime.h>\n#include <math_constants.h>\n__global__ void k() { float m = -CUDART_INF_F; }\n"
+    assert cuda_header_preflight_check(fixed_hdr) == []
+
+
 if __name__ == "__main__":
     test_reference_cuda_anticheat()
     test_anticheat_rejects_fallbacks()
     test_reference_rl_files_exist()
     test_markdown_extractor()
     test_leaderboard_rendering()
+    test_cuda_header_preflight()
     print("ALL HARNESS SELF-TESTS PASSED!")

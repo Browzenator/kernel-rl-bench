@@ -1,0 +1,51 @@
+name: KernelRL-Bench CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  harness-and-preflight:
+    name: Harness Unit Tests & CUDA Preflight
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Run harness self-tests
+        run: python tests/test_harness.py
+
+      - name: Bytecode-compile core harness & runner modules
+        run: |
+          python -m py_compile bench.py benchmark/*.py runners/modal_runner.py
+
+      - name: Run static anti-cheat, CUDA header preflight & result integrity checks
+        run: python -m benchmark.preflight --allow-archived astra
+
+  rl-tier1-math-regression:
+    name: RL Tier-1 Exact Math & Tier-2 Smoke Suite (CPU)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install CPU PyTorch & Gymnasium
+        run: |
+          python -m pip install --upgrade pip
+          pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+          pip install numpy gymnasium==1.4.0
+
+      - name: Verify RL Tier-1 exact math & Tier-2 smoke tests across all 4 models
+        run: python -m benchmark.preflight --allow-archived astra --rl-tier1 --models fable opus-5.5 neon astra
