@@ -138,7 +138,7 @@ def run_static_preflight(allow_archived: set[str], strict_headers: bool = False)
 
 def run_rl_tier1_regression(models: list[str]) -> int:
     """Run fast CPU-only Tier-1 exact math + Tier-2 smoke tests across saved RL models."""
-    from benchmark.rl_evaluator import evaluate_rl_model
+    from benchmark.rl_evaluator import evaluate_model_rl
 
     failed: list[str] = []
     for model in models:
@@ -146,7 +146,7 @@ def run_rl_tier1_regression(models: list[str]) -> int:
         if not rl_dir.exists():
             print(f"SKIP: {model} (no submissions/{model}/rl/)")
             continue
-        res = evaluate_rl_model(model, run_convergence=False, save=False)
+        res = evaluate_model_rl(model, run_convergence=False, save=False)
         s = res["summary"]
         print(
             f"[RL Tier-1/2] {model}: "
