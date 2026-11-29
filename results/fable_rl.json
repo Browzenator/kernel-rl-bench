@@ -1,0 +1,128 @@
+{
+  "model": "fable",
+  "suite": "rl",
+  "evaluated_at": "2026-11-29T02:31:19.824032+00:00",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "run_convergence": true,
+  "summary": {
+    "total_tasks": 5,
+    "tier1_math_passed": 5,
+    "tier2_smoke_passed": 5,
+    "tier3_convergence_passed": 5,
+    "all_passed": 5,
+    "math_rate": 1.0,
+    "solve_rate": 1.0,
+    "overall_pass_rate": 1.0
+  },
+  "tasks": [
+    {
+      "task_id": "rl_01_ppo_gae_cartpole",
+      "title": "PPO with GAE (Terminated vs. Truncated) on CartPole-v1",
+      "algorithm": "PPO",
+      "submission_exists": true,
+      "tier1_math_passed": true,
+      "tier2_smoke_passed": true,
+      "tier3_convergence_passed": true,
+      "all_passed": true,
+      "error": null,
+      "tier1_errors": [],
+      "tier2_errors": [],
+      "convergence_scores": [
+        500.0,
+        500.0,
+        458.5
+      ],
+      "mean_return": 486.1667,
+      "threshold": 350.0,
+      "convergence_error": null
+    },
+    {
+      "task_id": "rl_02_sac_continuous",
+      "title": "Soft Actor-Critic (SAC) with Tanh-Squashed Gaussian on Pendulum-v1",
+      "algorithm": "SAC",
+      "submission_exists": true,
+      "tier1_math_passed": true,
+      "tier2_smoke_passed": true,
+      "tier3_convergence_passed": true,
+      "all_passed": true,
+      "error": null,
+      "tier1_errors": [],
+      "tier2_errors": [],
+      "convergence_scores": [
+        -110.236,
+        -131.562,
+        -119.847
+      ],
+      "mean_return": -120.5483,
+      "threshold": -350.0,
+      "convergence_error": null
+    },
+    {
+      "task_id": "rl_03_double_dqn",
+      "title": "Double DQN + Experience Replay on CartPole-v1",
+      "algorithm": "Double DQN",
+      "submission_exists": true,
+      "tier1_math_passed": true,
+      "tier2_smoke_passed": true,
+      "tier3_convergence_passed": true,
+      "all_passed": true,
+      "error": null,
+      "tier1_errors": [],
+      "tier2_errors": [],
+      "convergence_scores": [
+        500.0,
+        500.0,
+        500.0
+      ],
+      "mean_return": 500.0,
+      "threshold": 300.0,
+      "convergence_error": null
+    },
+    {
+      "task_id": "rl_04_td3_continuous",
+      "title": "Twin Delayed DDPG (TD3) on Pendulum-v1",
+      "algorithm": "TD3",
+      "submission_exists": true,
+      "tier1_math_passed": true,
+      "tier2_smoke_passed": true,
+      "tier3_convergence_passed": true,
+      "all_passed": true,
+      "error": null,
+      "tier1_errors": [],
+      "tier2_errors": [],
+      "convergence_scores": [
+        -113.143,
+        -133.49,
+        -122.42
+      ],
+      "mean_return": -123.0177,
+      "threshold": -350.0,
+      "convergence_error": null
+    },
+    {
+      "task_id": "rl_05_grpo_llm_rl",
+      "title": "GRPO (Group Relative Policy Optimization) for Sequence RL",
+      "algorithm": "GRPO",
+      "submission_exists": true,
+      "tier1_math_passed": true,
+      "tier2_smoke_passed": true,
+      "tier3_convergence_passed": true,
+      "all_passed": true,
+      "error": null,
+      "tier1_errors": [],
+      "tier2_errors": [],
+      "convergence_scores": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "mean_return": 1.0,
+      "threshold": 0.8,
+      "convergence_error": null
+    }
+  ]
+}

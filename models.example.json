@@ -1,0 +1,36 @@
+{
+  "models": [
+    {
+      "name": "neon",
+      "provider": "gemini",
+      "model_id": "REPLACE_WITH_EXACT_GEMINI_MODEL_ID",
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "enabled": true
+    },
+    {
+      "name": "opus-5.5",
+      "provider": "anthropic",
+      "model_id": "REPLACE_WITH_EXACT_OPUS_SNAPSHOT_ID",
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "enabled": true
+    },
+    {
+      "name": "fable",
+      "provider": "anthropic",
+      "model_id": "REPLACE_WITH_EXACT_FABLE_SNAPSHOT_ID",
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "enabled": true
+    },
+    {
+      "name": "astra",
+      "provider": "openai",
+      "model_id": "REPLACE_WITH_EXACT_ASTRA_SNAPSHOT_ID",
+      "temperature": 0.0,
+      "max_tokens": 8192,
+      "enabled": true
+    }
+  ]
+}
